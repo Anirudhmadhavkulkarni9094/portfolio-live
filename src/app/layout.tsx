@@ -1,57 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/lib/site";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Anirudh Kulkarni — Software Engineer",
-    template: "%s | Anirudh Kulkarni",
-  },
-  alternates: { canonical: "/" },
-  description:
-    "Anirudh Kulkarni is a software engineer in Bengaluru, India, building thoughtful products and reliable web applications with React, Next.js, and Node.js.",
-  openGraph: {
-    title: "Anirudh Kulkarni — Software Engineer",
-    description:
-      "Building software, products, and systems. Selected work and notes from Anirudh Kulkarni.",
-    type: "website",
-    url: "/",
-    siteName: "Anirudh Kulkarni",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Anirudh Kulkarni — Software Engineer",
-    description:
-      "Building software, products, and systems. Selected work and notes from Anirudh Kulkarni.",
-  },
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-        {process.env.VERCEL && <Analytics />}
-      </body>
-    </html>
-  );
-}
+export const metadata:Metadata={metadataBase:new URL(SITE_URL),title:{default:"Anirudh Kulkarni — Independent Software Engineer",template:"%s | Anirudh Kulkarni"},alternates:{canonical:"/"},description:"Anirudh Kulkarni is an independent full-stack developer in Bengaluru, India, building websites, SaaS products and custom web applications for ambitious businesses.",openGraph:{title:"Anirudh Kulkarni — Independent Software Engineer",description:"Thoughtful software for ambitious businesses. Selected work, services and notes from Anirudh Kulkarni.",type:"website",url:"/",siteName:"Anirudh Kulkarni",images:["/opengraph-image"]},twitter:{card:"summary_large_image",title:"Anirudh Kulkarni — Independent Software Engineer",description:"Thoughtful software for ambitious businesses.",images:["/opengraph-image"]}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body className="antialiased">{children}{process.env.VERCEL&&<Analytics/>}</body></html>}
