@@ -1,4 +1,4 @@
-﻿export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://anirudhhh.com";
+﻿export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://itsanirudh.com";
 export const SITE_NAME = "Anirudh Kulkarni";
 export const GITHUB_URL = "https://github.com/Anirudhmadhavkulkarni9094";
 export const WORK_EMAIL = "anirudh.kulkarni.dev@gmail.com";
