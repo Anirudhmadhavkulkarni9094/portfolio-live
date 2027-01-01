@@ -6,7 +6,7 @@ import {
   Mail,
 } from "lucide-react";
 import GetQuote from "@/components/GetQuote/GetQuote";
-import { GITHUB_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AVAILABILITY, EXPERIENCE_YEARS, GITHUB_URL, SITE_NAME, SITE_URL, projects } from "@/lib/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -21,51 +21,6 @@ const personJsonLd = {
   knowsAbout: ["React", "Next.js", "Node.js", "Express", "MongoDB", "Full-stack development"],
   sameAs: [GITHUB_URL],
 };
-
-const projects = [
-  {
-    number: "01",
-    name: "Clinecxa",
-    kind: "Healthcare · Sri Lanka",
-    summary:
-      "Access to care from home should still feel direct, secure and easy to arrange.",
-    challenge:
-      "People looking for care need to find a trusted clinician and arrange a consultation without travelling.",
-    response:
-      "Clinecxa brings certified professionals, appointment scheduling and video consultations into a remote-care experience, with prescriptions and follow-ups beyond the call.",
-    url: "https://clinecxa.lk/",
-    visual: "clinecxa",
-    screenshot: "/clinecxa-site.png",
-  },
-  {
-    number: "02",
-    name: "Floworq",
-    kind: "People operations · Australia",
-    summary:
-      "Workforce coordination shouldn’t be spread across spreadsheets and WhatsApp.",
-    challenge:
-      "Teams coordinating work across messages and spreadsheets need one dependable view of employees, schedules, tasks and compliance.",
-    response:
-      "Floworq brings employee records, jobs, scheduling, attendance, timesheets and documents together, with payroll integration.",
-    url: "https://www.floworq.com/",
-    visual: "floworq",
-    screenshot: "/floworq-site.png",
-  },
-  {
-    number: "03",
-    name: "IPractis",
-    kind: "Education",
-    summary:
-      "The right tutor is only useful if lessons fit a learner’s goals and schedule.",
-    challenge:
-      "Students need one-to-one tutoring matched to their level and goals, with scheduling that can adapt when plans change.",
-    response:
-      "IPractis connects students with tutors for live online lessons, flexible scheduling and rescheduling, and learning resources between sessions.",
-    url: "https://ipractis.com/",
-    visual: "ipractis",
-    screenshot: "/ipractis-site.png",
-  },
-];
 
 const capabilities = [
   {
@@ -112,47 +67,28 @@ export default function Home() {
           AK<span>.</span>
         </a>
         <nav className="primary-nav" aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#approach">Approach</a>
-          <a href="#about">About</a>
+          <a href="/#work">Work</a>
+          <a href="/services">Services</a>
+          <a href="/about">About</a>
+          <a href="/pricing">Pricing</a>
           <a href="/blogs">Journal</a>
-          <a className="nav-contact" href="#contact">
-            Get in touch <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
+          <a className="nav-contact" href="#contact">Let&apos;s Talk <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
       </header>
 
       <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" /> Software engineer · Bengaluru, India</p>
-          <h1 id="hero-title">
-            Building software,
-            <br />
-            products <span className="and">&amp;</span> systems<span className="period">.</span>
-          </h1>
+          <p className="eyebrow"><span className="eyebrow-mark" /> {AVAILABILITY} ? Bengaluru, India</p>
+          <h1 id="hero-title">I build digital products for ambitious businesses<span className="period">.</span></h1>
           <div className="hero-bottom">
-            <p className="hero-intro">
-              I&apos;m Anirudh — a software engineer who enjoys working across the
-              stack, thinking through the details, and taking ideas into
-              production.
-            </p>
-            <a className="text-link" href="#work">
-              Explore selected work <ArrowDown size={15} aria-hidden="true" />
-            </a>
+            <p className="hero-intro">I&apos;m Anirudh, an independent full-stack developer helping startups and businesses turn ideas into reliable, scalable and thoughtfully built software.</p>
+            <div className="hero-actions"><a className="button-link" href="#contact">Let&apos;s build together <ArrowUpRight size={15} aria-hidden="true" /></a><a className="text-link" href="#work">Explore my work <ArrowDown size={15} aria-hidden="true" /></a></div>
+            <div className="hero-credibility"><span>{EXPERIENCE_YEARS} years of development</span><span>International projects</span><span>End-to-end full-stack</span></div>
           </div>
         </div>
         <figure className="portrait">
-          <Image
-            src="/Profile.jpg"
-            alt="Anirudh Kulkarni"
-            width={520}
-            height={620}
-            sizes="(max-width: 760px) 42vw, 320px"
-          />
-          <figcaption>
-            <span>ANIRUDH KULKARNI</span>
-            <span>SOFTWARE ENGINEER</span>
-          </figcaption>
+          <Image src="/Profile.jpg" alt="Anirudh Kulkarni" width={520} height={620} sizes="(max-width: 760px) 42vw, 320px" priority />
+          <figcaption><span>ANIRUDH KULKARNI</span><span>SOFTWARE ENGINEER</span></figcaption>
         </figure>
       </section>
 
@@ -168,8 +104,8 @@ export default function Home() {
         </div>
 
         <div className="project-list">
-          {projects.map((project) => (
-            <article className={`project project-${project.visual}`} key={project.name}>
+          {projects.map((project, index) => (
+            <article className={`project project-${project.slug}`} key={project.name}>
               <a
                 className="project-visual"
                 href={project.url}
@@ -178,8 +114,8 @@ export default function Home() {
                 aria-label={`Visit ${project.name} website`}
               >
                 <Image
-                  className={`project-screenshot project-screenshot-${project.visual}`}
-                  src={project.screenshot}
+                  className={`project-screenshot project-screenshot-${project.slug}`}
+                  src={project.image}
                   alt={`Screenshot of the ${project.name} website`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 560px"
@@ -190,30 +126,28 @@ export default function Home() {
               </a>
               <div className="project-details">
                 <div className="project-title-line">
-                  <span className="project-number">{project.number}</span>
+                  <span className="project-number">{String(index+1).padStart(2,"0")}</span>
                   <div>
-                    <p className="project-kind">{project.kind}</p>
+                    <p className="project-kind">{project.industry}</p>
                     <h3>{project.name}</h3>
                   </div>
                   <a
                     className="project-link"
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Visit ${project.name} website`}
+                    href={`/work/${project.slug}`}
+                    aria-label={`View ${project.name} case study`}
                   >
-                    Visit site <ArrowUpRight size={15} aria-hidden="true" />
+                    View case study <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </div>
                 <p className="project-summary">{project.summary}</p>
                 <div className="project-story">
                   <div className="story-point">
                     <span>The need</span>
-                    <p>{project.challenge}</p>
+                    <p>{project.problem}</p>
                   </div>
                   <div className="story-point">
                     <span>Product response</span>
-                    <p>{project.response}</p>
+                    <p>{project.solution}</p>
                   </div>
                 </div>
               </div>
@@ -222,6 +156,12 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="page-section section-wrap home-services" id="services">
+        <p className="section-label"><span>02</span> Services</p>
+        <h2 className="page-subheading">Ways I can help move your product forward.</h2>
+        <div className="editorial-list">{["Website development", "SaaS & MVP development", "Custom web applications", "Backend & API development", "Maintenance & optimization"].map((item, i) => <article className="editorial-row" key={item}><span className="capability-number">{String(i+1).padStart(2,"0")}</span><h3>{item}</h3><p>Thoughtful engineering shaped around your product and business needs.</p></article>)}</div>
+        <a className="text-link" href="/services">Explore services <ArrowUpRight size={15}/></a>
+      </section>
       <section className="approach-section section-wrap" id="approach" aria-labelledby="approach-title">
         <div className="section-heading approach-heading">
           <p className="section-label"><span>02</span> Engineering</p>
@@ -242,14 +182,14 @@ export default function Home() {
         </div>
         <p className="tech-line">
           <span>Tools I work with</span>
-          React · Next.js · Node.js · Express · MongoDB
+          React Â· Next.js Â· Node.js Â· Express Â· MongoDB
         </p>
       </section>
 
       <section className="experience-section section-wrap" aria-labelledby="experience-title">
         <div className="experience-intro">
           <p className="section-label"><span>03</span> Experience</p>
-          <h2 id="experience-title">Three years of building for the web.</h2>
+          <h2 id="experience-title">{EXPERIENCE_YEARS} years of building for the web.</h2>
         </div>
         <div className="experience-detail">
           <span className="experience-rule" />
@@ -272,10 +212,14 @@ export default function Home() {
             makes trade-offs clear. The infrastructure and developer tools
             that make shipping feel less fragile.
           </p>
-          <span className="notes-aside">Things I&apos;m curious about — not a checklist.</span>
+          <span className="notes-aside">Things I&apos;m curious about â€” not a checklist.</span>
         </div>
       </section>
 
+      <section className="page-section section-wrap" aria-labelledby="faq-title">
+        <p className="section-label"><span>05</span> FAQ</p><h2 id="faq-title" className="page-subheading">A few useful details.</h2>
+        <div className="editorial-list">{[["What kinds of projects do you take on?","Websites, SaaS products, custom web applications, backend work and ongoing product support."],["Do you work with international clients?","Yes. My project experience includes teams in Sri Lanka and Australia."],["How much does a project cost?","Indicative starting prices are on the pricing page. Final scope and cost depend on the work involved."],["How long does development take?","Timing depends on scope, complexity and feedback. We can agree milestones during planning."],["Can you work with an existing codebase?","Yes. Share the repository context and goals when you enquire."],["Is post-launch support available?","Ongoing maintenance and support can be discussed as part of the project."],["How do we get started?","Send a short project enquiry with your goals, budget range and timeline." ]].map(([q,a],i)=><article className="faq-row" key={q}><span className="capability-number">{String(i+1).padStart(2,"0")}</span><h3>{q}</h3><p>{a}</p></article>)}</div>
+      </section>
       <section className="about-section section-wrap" id="about" aria-labelledby="about-title">
         <p className="section-label"><span>05</span> A little more</p>
         <div className="about-copy">
@@ -310,7 +254,7 @@ export default function Home() {
         </div>
         <GetQuote />
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Anirudh Kulkarni</span>
+          <span>Â© {new Date().getFullYear()} Anirudh Kulkarni</span>
           <span>Bengaluru, India</span>
           <a href="https://github.com/Anirudhmadhavkulkarni9094" target="_blank" rel="noreferrer">
             <Github size={15} aria-hidden="true" /> GitHub
@@ -321,3 +265,4 @@ export default function Home() {
     </main>
   );
 }
+
